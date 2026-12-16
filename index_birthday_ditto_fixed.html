@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8edf0">
+<title>Bà chã húiiiiii — Sinh nhật 18.12</title>
+<style>
+:root{--rose:#c98598;--deep:#815568;--cream:#fffaf7;--pink:#f8e9ed;--sage:#dce8dc;--ink:#594b50}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a,input{font:inherit}.wrap{max-width:900px;margin:auto;padding:0 20px}
+.hero{min-height:94vh;display:grid;place-items:center;text-align:center;padding:55px 20px;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 20%,#fff 0 8%,transparent 30%),linear-gradient(145deg,#f9e9ed,#fff9f5 58%,#e9f0e7)}
+.flower{position:absolute;font-size:clamp(35px,8vw,80px);opacity:.45;animation:float 7s ease-in-out infinite}.f1{top:8%;left:8%}.f2{right:8%;top:18%;animation-delay:1s}.f3{bottom:10%;left:13%;animation-delay:2s}.f4{bottom:9%;right:12%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+.eyebrow{letter-spacing:.25em;text-transform:uppercase;font:11px 'Be Vietnam Pro',sans-serif;color:var(--rose)}h1,h2{font-family:'Lora',serif}h1{font-size:clamp(44px,9vw,82px);font-weight:400;line-height:1.05;color:var(--deep);margin:18px 0}h2{font-size:clamp(29px,5vw,42px);font-weight:400;color:var(--deep);text-align:center;margin:0 0 12px}.sub{font-size:18px;line-height:1.7;max-width:540px;margin:0 auto 26px}.btn{border:0;border-radius:99px;padding:13px 22px;background:var(--rose);color:white;cursor:pointer;box-shadow:0 7px 20px #c9859833}.btn.secondary{background:#fff;color:var(--deep);border:1px solid #ead4db}.section{padding:76px 0}.hint{text-align:center;color:#9b858c;font:13px 'Be Vietnam Pro',sans-serif;margin:0 auto 30px;line-height:1.6}
+.card{background:white;border:1px solid #f0dfe4;border-radius:22px;padding:22px;box-shadow:0 12px 35px #8b61700d}
+.envelope-area{display:grid;place-items:center;min-height:260px}.envelope{width:min(340px,85vw);height:190px;position:relative;cursor:pointer;background:#e9cbd4;border-radius:8px;box-shadow:0 14px 28px #8b617022;display:grid;place-items:center;transition:.3s}.envelope:before{content:"";position:absolute;inset:0;background:#f1dce2;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:.7s;z-index:2}.envelope:after{content:"";position:absolute;inset:0;background:#dcb7c3;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}.envelope.open:before{transform:rotateX(180deg)}.seal{z-index:4;background:#bd7d91;color:white;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px}.letter{display:none;margin-top:20px;line-height:1.9;white-space:pre-line}.letter.show{display:block;animation:fade .8s}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.photo{aspect-ratio:4/5;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#f1dce2,#e7eee5);display:grid;place-items:center;color:#997986;text-align:center;padding:15px;font:14px 'Be Vietnam Pro',sans-serif}.photo img{width:100%;height:100%;object-fit:cover}.photo.wide{grid-column:span 2;aspect-ratio:16/9}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gift{border:1px solid #f0dfe4;background:#fff;border-radius:18px;padding:20px 10px;text-align:center;cursor:pointer;color:var(--deep);min-height:130px}.gift span{display:block;font-size:38px;margin-bottom:9px}.gift .gift-name{display:block;line-height:1.5}.gift small{display:block;margin-top:8px;font:12px 'Be Vietnam Pro',sans-serif}.reveal{display:none;margin-top:15px;text-align:center;line-height:1.7}.reveal.show{display:block}
+.video-box{aspect-ratio:16/9;background:linear-gradient(135deg,#f4e0e6,#e7eee5);border-radius:18px;display:grid;place-items:center;overflow:hidden}.video-box video{width:100%;height:100%;object-fit:cover}.quiz{text-align:center}.quiz input{width:min(300px,100%);padding:13px;border:1px solid #e7cbd4;border-radius:12px;margin:12px 0;font-size:16px}.feedback{min-height:26px;color:var(--deep);font:14px 'Be Vietnam Pro',sans-serif}
+.maplink{display:inline-block;margin-top:12px;text-decoration:none;color:var(--deep);background:#f8e9ed;padding:14px 20px;border-radius:99px}
+footer{text-align:center;padding:45px 20px 60px;color:#a58d95;font-size:14px}
+.music{position:fixed;right:16px;bottom:16px;z-index:12;border:1px solid #ead4db;background:#fff;color:var(--deep);border-radius:99px;padding:11px 15px;box-shadow:0 5px 18px #0001;cursor:pointer;font:13px 'Be Vietnam Pro',sans-serif}.yt-player{display:none;position:fixed;right:16px;bottom:68px;z-index:11;width:min(320px,calc(100vw - 32px));aspect-ratio:16/9;border:1px solid #ead4db;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 24px #0002}.yt-player iframe{width:100%;height:100%;border:0}
+@media(min-width:650px){.gallery{grid-template-columns:repeat(3,1fr)}.photo.wide{grid-column:span 2}.gifts{gap:18px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <span class="flower f1">🌷</span><span class="flower f2">✿</span><span class="flower f3">🌸</span><span class="flower f4">❀</span>
+ <div><div class="eyebrow">A little garden of love</div><h1>Happy Birthday,<br>Bà chã húiiiiii</h1>
+ <p class="sub">Hôm nay là ngày sinh nhật bé heoo iu dấu của anhhhh. Chúc cô gái nhỏ bé iu thương của anh một tuổi mới thật nhiều niềm vui, dịu dàng và dễ thương.</p>
+ <button class="btn" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Khám phá món quà ♡</button>
+ <p class="hint" style="margin-top:22px">18 · 12 · 2007  |  Ngày của Bé heoo iu dấu</p></div>
+</header>
+
+<main class="wrap">
+<section class="section" id="letter">
+ <h2>Một lá thư dành cho nàng</h2><p class="hint">Chạm vào chiếc phong thư để mở điều anh muốn nói.</p>
+ <div class="envelope-area"><div class="envelope" id="env" role="button" tabindex="0" aria-label="Mở thư" onclick="openLetter()"><div class="seal">♡</div></div></div>
+ <article class="card letter" id="letterText">Gửi Bà chã húiiiiii,
+
+Vậy là nàng công chúa nhỏ của anh lại bước sang một tuổi mới rồi. Hôm nay là ngày vô cùng đặc biệt, không chỉ bởi đây là ngày một thiên thần đáng yêu cất tiếng khóc chào đời, mà còn bởi thế giới này đã may mắn có thêm một người con gái tuyệt vời – người mà anh thương hơn tất thảy những điều bình thường trên thế gian.
+
+Anh chẳng biết phải bắt đầu bức thư này từ đâu, bởi có lẽ bao nhiêu mỹ từ đẹp đẽ của nhân gian cũng chẳng đủ để diễn tả hết những điều anh muốn dành cho em.
+
+Cảm ơn em vì đã xuất hiện trong cuộc đời anh. Cảm ơn em vì những nụ cười, những cái ôm, những lần giận dỗi đáng yêu, những cuộc trò chuyện chẳng đầu chẳng cuối và cả những khoảnh khắc bình dị mà khi ở bên em, anh đều cảm thấy thật đặc biệt.
+
+Em biết không, anh chẳng mong tình yêu của chúng mình lúc nào cũng phải giống như những câu chuyện cổ tích. Anh chỉ mong rằng dù ngoài kia có bao nhiêu giông bão, chúng mình vẫn sẽ chọn nắm tay nhau. Có thể sẽ có những lúc bất đồng, những ngày chẳng vui, những lần giận hờn vu vơ, nhưng anh hy vọng sau tất cả, người mà em muốn tìm về vẫn luôn là anh.
+
+Ở tuổi mới, anh chúc nàng công chúa của anh luôn xinh đẹp, rạng rỡ, bình an và hạnh phúc. Mong rằng mọi ước mơ của em đều sẽ trở thành hiện thực, mọi nỗ lực đều được đền đáp xứng đáng và mỗi ngày thức dậy, em đều có thật nhiều lý do để mỉm cười.
+
+Anh mong mình sẽ được chứng kiến em trưởng thành, được nhìn thấy em đạt được những điều em hằng mong ước, được đồng hành cùng em qua những cột mốc quan trọng của cuộc đời. Anh muốn là người đầu tiên chúc mừng khi em thành công, là bờ vai để em tựa vào khi mệt mỏi và là người luôn nhắc em rằng: Em tuyệt vời hơn những gì em nghĩ rất nhiều.
+
+Nếu có thể gửi một điều ước đến vũ trụ trong ngày sinh nhật em, anh sẽ chẳng ước gì cho riêng mình cả. Anh chỉ mong cô gái anh thương sẽ luôn được cuộc đời đối xử thật dịu dàng. Và nếu được tham lam thêm một chút, anh mong mình có thể là một phần trong sự dịu dàng ấy, hôm nay, ngày mai và thật nhiều năm về sau.
+
+Cuối cùng, chúc mừng sinh nhật em – cô gái nhỏ bé nhưng chiếm giữ một vị trí thật lớn trong trái tim anh.
+
+Anh không hứa sẽ mang cả thế giới đến bên em, nhưng anh hứa sẽ luôn cố gắng để cùng em tạo nên một thế giới nhỏ, nơi có hai chúng ta, có yêu thương, có tiếng cười và có thật nhiều hạnh phúc.
+— Người luôn muốn thấy em hạnh phúc</article>
+</section>
+
+<section class="section" id="memories">
+ <h2>Những mảnh ghép của chúng mình</h2><p class="hint">Mỗi bức ảnh là một lần anh muốn bấm nút lưu giữ.</p>
+ <div class="gallery">
+  <div class="photo wide"><span>Ảnh kỷ niệm nổi bật<br><small>Thay bằng ảnh của hai bạn</small></span></div>
+  <div class="photo"><span>Khoảnh khắc 01</span></div><div class="photo"><span>Khoảnh khắc 02</span></div>
+  <div class="photo"><span>Khoảnh khắc 03</span></div><div class="photo"><span>Khoảnh khắc 04</span></div><div class="photo"><span>Khoảnh khắc 05</span></div>
+ </div>
+</section>
+
+<section class="section" id="gifts">
+ <h2>Ba món quà bí mật</h2><p class="hint">Chọn từng chiếc hộp. Mỗi chiếc đều có một điều nhỏ muốn gửi đến nàng.</p>
+ <div class="gifts">
+  <button class="gift" onclick="reveal(0)"><span>🎁</span><span class="gift-name">Hộp quà thứ nhất</span><small>Chạm để mở</small></button>
+  <button class="gift" onclick="reveal(1)"><span>🎀</span><span class="gift-name">Hộp quà thứ hai</span><small>Chạm để mở</small></button>
+  <button class="gift" onclick="reveal(2)"><span>💐</span><span class="gift-name">Hộp quà thứ ba</span><small>Chạm để mở</small></button>
+ </div>
+ <div class="card reveal" id="giftReveal"></div>
+</section>
+
+<section class="section" id="quiz">
+ <h2>Mật mã nhỏ của chúng mình</h2><p class="hint">Một câu hỏi chỉ người giữ kỷ niệm mới biết câu trả lời.</p>
+ <div class="card quiz"><p id="question">Lần đầu tiên chúng mình hôn nhau ở đâu?</p>
+ <input id="answer" placeholder="Nhập câu trả lời..." autocomplete="off">
+ <br><button class="btn" onclick="checkAnswer()">Mở khóa</button><p class="feedback" id="feedback"></p>
+ <div id="prize" style="display:none">✨ Chính xác. Bà chã anh giỏi quớ zạ, thưởng 100 cái hữu duyên. Kỷ niệm ấy anh vẫn luôn giữ trong tim. ♡</div></div>
+</section>
+
+<section class="section" id="destination">
+ <h2>Điểm hẹn hò</h2><p class="hint">Ngọ Steak đang chờ chúng mình. Nhấn nút bên dưới để tìm địa điểm và cùng nhau đến nhé.</p>
+ <div class="card" style="text-align:center"><div style="font-size:42px">📍</div><p><b>Ngọ Steak</b></p><p style="color:#9b858c;font:13px 'Be Vietnam Pro',sans-serif">Điểm hẹn bí mật của chúng mình. Chạm nút bên dưới để tìm Ngọ Steak trên Google Maps.</p>
+ <a class="maplink" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=Ngo+Steak" target="_blank" rel="noopener">Dẫn em đến bất ngờ ♡ ↗</a></div>
+</section>
+</main>
+<footer>Made with love, just for Bà chã húiiiiii · ♡<br><small>Ngày đặc biệt của nàng</small></footer>
+<div class="yt-player" id="ytPlayer" aria-label="Trình phát Ditto của NewJeans"></div>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Bật Ditto</button>
+<script>
+const LETTER_OPENED = false;
+function openLetter(){document.getElementById('env').classList.add('open');document.getElementById('letterText').classList.add('show');}
+document.getElementById('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+const gifts=[
+"Điều ước thứ nhất: Mong em luôn khỏe mạnh, bình an và yêu thương chính mình.",
+"Điều ước thứ hai: Anh dành tặng em một buổi hẹn do em chọn — hôm nay hoặc bất cứ ngày nào em muốn.",
+"Điều ước thứ ba: Một lời hứa nhỏ — anh sẽ tiếp tục cùng em viết thêm những trang kỷ niệm thật đẹp."
+];
+function reveal(i){const box=document.getElementById('giftReveal');box.textContent=gifts[i];box.classList.add('show');}
+const CORRECT_ANSWER="công viên phú lâm"; // Đáp án kỷ niệm của hai người
+function checkAnswer(){const v=document.getElementById('answer').value.trim().toLocaleLowerCase('vi');const f=document.getElementById('feedback');if(v===CORRECT_ANSWER){f.textContent="Mật mã chính xác!";document.getElementById('prize').style.display='block';}else{f.textContent="Chưa đúng rồi, nàng thử nhớ lại xem ♡";}}
+const player=document.getElementById('ytPlayer'),musicBtn=document.getElementById('musicBtn');
+let dittoPlaying=false;
+function toggleMusic(){if(!dittoPlaying){player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/Km71Rr9K-Bw?autoplay=1&rel=0" title="NewJeans Ditto Performance Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';player.style.display='block';musicBtn.textContent='♫ Tắt Ditto';dittoPlaying=true;}else{player.innerHTML='';player.style.display='none';musicBtn.textContent='♫ Bật Ditto';dittoPlaying=false;}}
+</script>
+</body>
+</html>
