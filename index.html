@@ -18,7 +18,14 @@ button,a,input{font:inherit}.wrap{max-width:900px;margin:auto;padding:0 20px}
 .eyebrow{letter-spacing:.25em;text-transform:uppercase;font:11px 'Be Vietnam Pro',sans-serif;color:var(--rose)}h1,h2{font-family:'Lora',serif}h1{font-size:clamp(44px,9vw,82px);font-weight:400;line-height:1.05;color:var(--deep);margin:18px 0}h2{font-size:clamp(29px,5vw,42px);font-weight:400;color:var(--deep);text-align:center;margin:0 0 12px}.sub{font-size:18px;line-height:1.7;max-width:540px;margin:0 auto 26px}.btn{border:0;border-radius:99px;padding:13px 22px;background:var(--rose);color:white;cursor:pointer;box-shadow:0 7px 20px #c9859833}.btn.secondary{background:#fff;color:var(--deep);border:1px solid #ead4db}.section{padding:76px 0}.hint{text-align:center;color:#9b858c;font:13px 'Be Vietnam Pro',sans-serif;margin:0 auto 30px;line-height:1.6}
 .card{background:white;border:1px solid #f0dfe4;border-radius:22px;padding:22px;box-shadow:0 12px 35px #8b61700d}
 .envelope-area{display:grid;place-items:center;min-height:260px}.envelope{width:min(340px,85vw);height:190px;position:relative;cursor:pointer;background:#e9cbd4;border-radius:8px;box-shadow:0 14px 28px #8b617022;display:grid;place-items:center;transition:.3s}.envelope:before{content:"";position:absolute;inset:0;background:#f1dce2;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:.7s;z-index:2}.envelope:after{content:"";position:absolute;inset:0;background:#dcb7c3;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}.envelope.open:before{transform:rotateX(180deg)}.seal{z-index:4;background:#bd7d91;color:white;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px}.letter{display:none;margin-top:20px;line-height:1.9;white-space:pre-line}.letter.show{display:block;animation:fade .8s}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.photo{aspect-ratio:4/5;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#f1dce2,#e7eee5);display:grid;place-items:center;color:#997986;text-align:center;padding:15px;font:14px 'Be Vietnam Pro',sans-serif}.photo img{width:100%;height:100%;object-fit:cover}.photo.wide{grid-column:span 2;aspect-ratio:16/9}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.photo{position:relative;aspect-ratio:1/1;border-radius:15px;overflow:hidden;padding:0;background:#f1dce2;border:0;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(9px) brightness(.82);transform:scale(1.08);transition:filter .65s ease,transform .65s ease}
+.photo.revealed img{filter:blur(0) brightness(1);transform:scale(1)}
+.photo:after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:34px;text-shadow:0 2px 12px #76505f99;transition:opacity .35s}
+.photo.revealed:after{opacity:0}
+.photo:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media(min-width:650px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gift{border:1px solid #f0dfe4;background:#fff;border-radius:18px;padding:20px 10px;text-align:center;cursor:pointer;color:var(--deep);min-height:130px}.gift span{display:block;font-size:38px;margin-bottom:9px}.gift .gift-name{display:block;line-height:1.5}.gift small{display:block;margin-top:8px;font:12px 'Be Vietnam Pro',sans-serif}.reveal{display:none;margin-top:15px;text-align:center;line-height:1.7}.reveal.show{display:block}
 .video-box{aspect-ratio:16/9;background:linear-gradient(135deg,#f4e0e6,#e7eee5);border-radius:18px;display:grid;place-items:center;overflow:hidden}.video-box video{width:100%;height:100%;object-fit:cover}.quiz{text-align:center}.quiz input{width:min(300px,100%);padding:13px;border:1px solid #e7cbd4;border-radius:12px;margin:12px 0;font-size:16px}.feedback{min-height:26px;color:var(--deep);font:14px 'Be Vietnam Pro',sans-serif}
 .maplink{display:inline-block;margin-top:12px;text-decoration:none;color:var(--deep);background:#f8e9ed;padding:14px 20px;border-radius:99px}
@@ -80,11 +87,18 @@ Anh không hứa sẽ mang cả thế giới đến bên em, nhưng anh hứa s�
 </section>
 
 <section class="section slide" id="memories">
- <h2>Những mảnh ghép của chúng mình</h2><p class="hint">Mỗi bức ảnh là một lần anh muốn bấm nút lưu giữ.</p>
+ <h2>Những mảnh ghép của chúng mình</h2>
+ <p class="hint">Chạm vào từng bức ảnh để khám phá ♡</p>
  <div class="gallery">
-  <div class="photo wide"><span>Ảnh kỷ niệm nổi bật<br><small>Thay bằng ảnh của hai bạn</small></span></div>
-  <div class="photo"><span>Khoảnh khắc 01</span></div><div class="photo"><span>Khoảnh khắc 02</span></div>
-  <div class="photo"><span>Khoảnh khắc 03</span></div><div class="photo"><span>Khoảnh khắc 04</span></div><div class="photo"><span>Khoảnh khắc 05</span></div>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 1" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo1.jpg" alt="Kỷ niệm 1" loading="lazy"></button>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 2" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo2.jpg" alt="Kỷ niệm 2" loading="lazy"></button>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 3" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo3.jpg" alt="Kỷ niệm 3" loading="lazy"></button>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 4" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo4.jpg" alt="Kỷ niệm 4" loading="lazy"></button>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 5" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo5.jpg" alt="Kỷ niệm 5" loading="lazy"></button>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 6" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo6.jpg" alt="Kỷ niệm 6" loading="lazy"></button>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 7" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo7.jpg" alt="Kỷ niệm 7" loading="lazy"></button>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 8" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo8.jpg" alt="Kỷ niệm 8" loading="lazy"></button>
+  <button class="photo" type="button" aria-label="Mở ảnh kỷ niệm 9" aria-pressed="false" onclick="togglePhoto(this)"><img src="assets/photo9.jpg" alt="Kỷ niệm 9" loading="lazy"></button>
  </div>
 </section>
 
@@ -121,6 +135,10 @@ Anh không hứa sẽ mang cả thế giới đến bên em, nhưng anh hứa s�
  <button id="nextBtn" onclick="nextSlide()">Tiếp theo →</button>
 </nav>
 <script>
+function togglePhoto(button){
+  const opened = button.classList.toggle('revealed');
+  button.setAttribute('aria-pressed', String(opened));
+}
 const slides = Array.from(document.querySelectorAll('.slide'));
 let currentSlide = 0;
 function goToSlide(index){
@@ -152,9 +170,6 @@ function checkAnswer(){const v=document.getElementById('answer').value.trim().to
 const player=document.getElementById('ytPlayer'),musicBtn=document.getElementById('musicBtn');
 let dittoPlaying=false;
 function toggleMusic(){if(!dittoPlaying){player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/Km71Rr9K-Bw?autoplay=1&rel=0" title="NewJeans Ditto Performance Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';player.style.display='block';musicBtn.textContent='♫ Tắt Ditto';dittoPlaying=true;}else{player.innerHTML='';player.style.display='none';musicBtn.textContent='♫ Bật Ditto';dittoPlaying=false;}}
-</script>
-</body>
-</html>
 </script>
 </body>
 </html>
