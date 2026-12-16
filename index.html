@@ -24,20 +24,37 @@ button,a,input{font:inherit}.wrap{max-width:900px;margin:auto;padding:0 20px}
 .maplink{display:inline-block;margin-top:12px;text-decoration:none;color:var(--deep);background:#f8e9ed;padding:14px 20px;border-radius:99px}
 footer{text-align:center;padding:45px 20px 60px;color:#a58d95;font-size:14px}
 .music{position:fixed;right:16px;bottom:16px;z-index:12;border:1px solid #ead4db;background:#fff;color:var(--deep);border-radius:99px;padding:11px 15px;box-shadow:0 5px 18px #0001;cursor:pointer;font:13px 'Be Vietnam Pro',sans-serif}.yt-player{display:none;position:fixed;right:16px;bottom:68px;z-index:11;width:min(320px,calc(100vw - 32px));aspect-ratio:16/9;border:1px solid #ead4db;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 24px #0002}.yt-player iframe{width:100%;height:100%;border:0}
+
+/* Trình chiếu từng trang */
+.slide{display:none!important;min-height:100vh;}
+.slide.active{display:block!important;animation:slideIn .45s ease both;}
+.hero.slide.active{display:grid!important;}
+.section.slide.active{display:block!important;padding:62px 0 118px;}
+.final-slide.active{display:grid!important;place-items:center;min-height:100vh;padding:50px 22px 120px;}
+.final-inner{text-align:center;max-width:620px;margin:auto;line-height:1.8}
+.final-inner h2{margin:18px 0}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.slide-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,250,247,.94);backdrop-filter:blur(12px);border-top:1px solid #f0dfe4}
+.slide-nav button{border:0;border-radius:99px;padding:11px 19px;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 5px 16px #c9859828}
+.slide-nav button:disabled{opacity:.35;cursor:not-allowed}
+.slide-nav .prev{background:#fff;color:var(--deep);border:1px solid #ead4db}
+.slide-count{min-width:66px;text-align:center;color:var(--deep);font:12px 'Be Vietnam Pro',sans-serif}
+.music{bottom:82px}
+@media(max-width:420px){.slide-nav{gap:8px}.slide-nav button{padding:10px 15px}.slide-count{min-width:54px}}
 @media(min-width:650px){.gallery{grid-template-columns:repeat(3,1fr)}.photo.wide{grid-column:span 2}.gifts{gap:18px}}
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="hero slide active" id="welcome">
  <span class="flower f1">🌷</span><span class="flower f2">✿</span><span class="flower f3">🌸</span><span class="flower f4">❀</span>
  <div><div class="eyebrow">A little garden of love</div><h1>Happy Birthday,<br>Bà chã húiiiiii</h1>
  <p class="sub">Hôm nay là ngày sinh nhật bé heoo iu dấu của anhhhh. Chúc cô gái nhỏ bé iu thương của anh một tuổi mới thật nhiều niềm vui, dịu dàng và dễ thương.</p>
- <button class="btn" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Khám phá món quà ♡</button>
+ <button class="btn" onclick="nextSlide()">Khám phá món quà ♡</button>
  <p class="hint" style="margin-top:22px">18 · 12 · 2007  |  Ngày của Bé heoo iu dấu</p></div>
 </header>
 
 <main class="wrap">
-<section class="section" id="letter">
+<section class="section slide" id="letter">
  <h2>Một lá thư dành cho nàng</h2><p class="hint">Chạm vào chiếc phong thư để mở điều anh muốn nói.</p>
  <div class="envelope-area"><div class="envelope" id="env" role="button" tabindex="0" aria-label="Mở thư" onclick="openLetter()"><div class="seal">♡</div></div></div>
  <article class="card letter" id="letterText">Gửi Bà chã húiiiiii,
@@ -62,7 +79,7 @@ Anh không hứa sẽ mang cả thế giới đến bên em, nhưng anh hứa s�
 — Người luôn muốn thấy em hạnh phúc</article>
 </section>
 
-<section class="section" id="memories">
+<section class="section slide" id="memories">
  <h2>Những mảnh ghép của chúng mình</h2><p class="hint">Mỗi bức ảnh là một lần anh muốn bấm nút lưu giữ.</p>
  <div class="gallery">
   <div class="photo wide"><span>Ảnh kỷ niệm nổi bật<br><small>Thay bằng ảnh của hai bạn</small></span></div>
@@ -71,7 +88,7 @@ Anh không hứa sẽ mang cả thế giới đến bên em, nhưng anh hứa s�
  </div>
 </section>
 
-<section class="section" id="gifts">
+<section class="section slide" id="gifts">
  <h2>Ba món quà bí mật</h2><p class="hint">Chọn từng chiếc hộp. Mỗi chiếc đều có một điều nhỏ muốn gửi đến nàng.</p>
  <div class="gifts">
   <button class="gift" onclick="reveal(0)"><span>🎁</span><span class="gift-name">Hộp quà thứ nhất</span><small>Chạm để mở</small></button>
@@ -81,7 +98,7 @@ Anh không hứa sẽ mang cả thế giới đến bên em, nhưng anh hứa s�
  <div class="card reveal" id="giftReveal"></div>
 </section>
 
-<section class="section" id="quiz">
+<section class="section slide" id="quiz">
  <h2>Mật mã nhỏ của chúng mình</h2><p class="hint">Một câu hỏi chỉ người giữ kỷ niệm mới biết câu trả lời.</p>
  <div class="card quiz"><p id="question">Lần đầu tiên chúng mình hôn nhau ở đâu?</p>
  <input id="answer" placeholder="Nhập câu trả lời..." autocomplete="off">
@@ -89,16 +106,38 @@ Anh không hứa sẽ mang cả thế giới đến bên em, nhưng anh hứa s�
  <div id="prize" style="display:none">✨ Chính xác. Bà chã anh giỏi quớ zạ, thưởng 100 cái hữu duyên. Kỷ niệm ấy anh vẫn luôn giữ trong tim. ♡</div></div>
 </section>
 
-<section class="section" id="destination">
+<section class="section slide" id="destination">
  <h2>Điểm hẹn hò</h2><p class="hint">Ngọ Steak đang chờ chúng mình. Nhấn nút bên dưới để tìm địa điểm và cùng nhau đến nhé.</p>
  <div class="card" style="text-align:center"><div style="font-size:42px">📍</div><p><b>Ngọ Steak</b></p><p style="color:#9b858c;font:13px 'Be Vietnam Pro',sans-serif">Điểm hẹn bí mật của chúng mình. Chạm nút bên dưới để tìm Ngọ Steak trên Google Maps.</p>
  <a class="maplink" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=Ngo+Steak" target="_blank" rel="noopener">Dẫn em đến bất ngờ ♡ ↗</a></div>
 </section>
 </main>
-<footer>Made with love, just for Bà chã húiiiiii · ♡<br><small>Ngày đặc biệt của nàng</small></footer>
+<footer class="slide final-slide" id="finalSlide"><div class="final-inner"><div style="font-size:54px">💗</div><h2>Cảm ơn nàng đã mở món quà</h2><p>Chúc công chúa của anh có một sinh nhật thật hạnh phúc.</p><p>Made with love, just for Bà chã húiiiiii · ♡<br><small>Ngày đặc biệt của nàng</small></p><button class="btn secondary" onclick="goToSlide(0)">Xem lại từ đầu ↺</button></div></footer>
 <div class="yt-player" id="ytPlayer" aria-label="Trình phát Ditto của NewJeans"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">♫ Bật Ditto</button>
+<nav class="slide-nav" aria-label="Điều hướng trình chiếu">
+ <button class="prev" id="prevBtn" onclick="previousSlide()" disabled>← Trang trước</button>
+ <span class="slide-count" id="slideCount" aria-live="polite">1 / 7</span>
+ <button id="nextBtn" onclick="nextSlide()">Tiếp theo →</button>
+</nav>
 <script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let currentSlide = 0;
+function goToSlide(index){
+  currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+  slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+  document.getElementById('prevBtn').disabled = currentSlide === 0;
+  document.getElementById('nextBtn').textContent = currentSlide === slides.length - 1 ? 'Về trang đầu ↺' : 'Tiếp theo →';
+  document.getElementById('slideCount').textContent = `${currentSlide + 1} / ${slides.length}`;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function nextSlide(){goToSlide(currentSlide === slides.length - 1 ? 0 : currentSlide + 1);}
+function previousSlide(){if(currentSlide > 0) goToSlide(currentSlide - 1);}
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) nextSlide();
+  if(e.key === 'ArrowLeft' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) previousSlide();
+});
 const LETTER_OPENED = false;
 function openLetter(){document.getElementById('env').classList.add('open');document.getElementById('letterText').classList.add('show');}
 document.getElementById('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
@@ -113,6 +152,9 @@ function checkAnswer(){const v=document.getElementById('answer').value.trim().to
 const player=document.getElementById('ytPlayer'),musicBtn=document.getElementById('musicBtn');
 let dittoPlaying=false;
 function toggleMusic(){if(!dittoPlaying){player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/Km71Rr9K-Bw?autoplay=1&rel=0" title="NewJeans Ditto Performance Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';player.style.display='block';musicBtn.textContent='♫ Tắt Ditto';dittoPlaying=true;}else{player.innerHTML='';player.style.display='none';musicBtn.textContent='♫ Bật Ditto';dittoPlaying=false;}}
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
